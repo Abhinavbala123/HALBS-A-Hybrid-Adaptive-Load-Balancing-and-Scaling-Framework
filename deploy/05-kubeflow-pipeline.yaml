@@ -1,0 +1,90 @@
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: halbs-retrain-weekly
+  namespace: halbs-system
+spec:
+  schedule: "0 2 * * 0"                # every Sunday 02:00 UTC
+  concurrencyPolicy: Forbid
+  workflowSpec:
+    entrypoint: retrain-pipeline
+    volumes:
+      - name: data-vol
+        persistentVolumeClaim:
+          claimName: halbs-training-data
+    templates:
+      - name: retrain-pipeline
+        steps:
+          - - name: export-data
+              template: export-training-data
+          - - name: train-stgnn
+              template: train-model
+              arguments:
+                parameters:
+                  - name: model
+                    value: stgnn
+            - name: train-forecaster
+              template: train-model
+              arguments:
+                parameters:
+                  - name: model
+                    value: cnn_lstm
+          - - name: evaluate
+              template: evaluate-models
+          - - name: promote
+              template: promote-if-better
+
+      - name: export-training-data
+        container:
+          image: halbs/data-tools:latest
+          command: [python, -m, halbs.data.export_training_set]
+          env:
+            - name: KAFKA_BOOTSTRAP
+              value: "kafka.halbs-system.svc:9092"
+            - name: OUTPUT_PATH
+              value: "/data/training"
+          volumeMounts:
+            - name: data-vol
+              mountPath: /data
+
+      - name: train-model
+        inputs:
+          parameters:
+            - name: model
+        container:
+          image: halbs/trainer:latest
+          command:
+            - python
+            - -m
+            - "halbs.models.{{inputs.parameters.model}}_train"
+          env:
+            - name: MLFLOW_TRACKING_URI
+              value: "http://mlflow.halbs-system.svc:5000"
+            - name: DATA_PATH
+              value: "/data/training"
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+              memory: "16Gi"
+          volumeMounts:
+            - name: data-vol
+              mountPath: /data
+
+      - name: evaluate-models
+        container:
+          image: halbs/trainer:latest
+          command: [python, -m, halbs.models.evaluate]
+          env:
+            - name: MLFLOW_TRACKING_URI
+              value: "http://mlflow.halbs-system.svc:5000"
+          volumeMounts:
+            - name: data-vol
+              mountPath: /data
+
+      - name: promote-if-better
+        container:
+          image: halbs/trainer:latest
+          command: [python, -m, halbs.models.promote]
+          env:
+            - name: MLFLOW_TRACKING_URI
+              value: "http://mlflow.halbs-system.svc:5000"

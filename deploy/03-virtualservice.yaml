@@ -1,0 +1,20 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: frontend
+  namespace: production
+  labels:
+    halbs.io/managed: "true"           # HALBS only patches labelled VirtualServices
+spec:
+  hosts:
+    - frontend.production.svc.cluster.local
+  http:
+    - route:
+        - destination:
+            host: frontend
+            subset: stable
+          weight: 80
+        - destination:
+            host: frontend
+            subset: canary
+          weight: 20

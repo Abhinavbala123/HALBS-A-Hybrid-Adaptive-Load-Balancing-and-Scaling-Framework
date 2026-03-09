@@ -1,0 +1,149 @@
+{
+  "dashboard": {
+    "title": "HALBS — Hybrid Adaptive Load Balancer",
+    "uid": "halbs-overview",
+    "tags": ["halbs", "ml", "load-balancing"],
+    "timezone": "utc",
+    "refresh": "30s",
+    "time": { "from": "now-1h", "to": "now" },
+    "panels": [
+      {
+        "id": 1,
+        "title": "Reactive Loop Duration",
+        "type": "timeseries",
+        "gridPos": { "h": 8, "w": 6, "x": 0, "y": 0 },
+        "targets": [
+          { "expr": "halbs_loop_duration_seconds{loop=\"reactive\"}", "legendFormat": "{{pod}}" }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s",
+            "thresholds": {
+              "steps": [
+                { "value": 0, "color": "green" },
+                { "value": 5, "color": "yellow" },
+                { "value": 10, "color": "red" }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "Proactive Loop Duration",
+        "type": "timeseries",
+        "gridPos": { "h": 8, "w": 6, "x": 6, "y": 0 },
+        "targets": [
+          { "expr": "halbs_loop_duration_seconds{loop=\"proactive\"}", "legendFormat": "{{pod}}" }
+        ],
+        "fieldConfig": { "defaults": { "unit": "s" } }
+      },
+      {
+        "id": 3,
+        "title": "Actions / min",
+        "type": "stat",
+        "gridPos": { "h": 8, "w": 6, "x": 12, "y": 0 },
+        "targets": [
+          { "expr": "rate(halbs_action_taken_total[5m]) * 60", "legendFormat": "{{type}}" }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Controller Status",
+        "type": "stat",
+        "gridPos": { "h": 8, "w": 6, "x": 18, "y": 0 },
+        "targets": [
+          { "expr": "up{job=\"halbs-controller\"}", "legendFormat": "{{pod}}" }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+            ]
+          }
+        }
+      },
+      {
+        "id": 5,
+        "title": "Anomaly Scores by Service",
+        "type": "heatmap",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+        "targets": [
+          { "expr": "halbs_anomaly_score", "legendFormat": "{{service}}" }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Forecast vs Actual RPS",
+        "type": "timeseries",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+        "targets": [
+          { "expr": "halbs_forecast_rps{quantile=\"p50\"}", "legendFormat": "forecast-p50-{{service}}" },
+          { "expr": "rate(istio_requests_total{reporter=\"destination\"}[1m])", "legendFormat": "actual-{{destination_service_name}}" }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Traffic Weight Distribution",
+        "type": "timeseries",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+        "targets": [
+          { "expr": "halbs_weight_percent", "legendFormat": "{{service}}/{{subset}}" }
+        ],
+        "fieldConfig": { "defaults": { "custom": { "stacking": { "mode": "percent" } } } }
+      },
+      {
+        "id": 8,
+        "title": "Replica Counts (Desired vs Actual)",
+        "type": "timeseries",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+        "targets": [
+          { "expr": "halbs_desired_replicas", "legendFormat": "desired-{{service}}" },
+          { "expr": "kube_deployment_status_replicas", "legendFormat": "actual-{{deployment}}" }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "P99 Latency vs SLO (200ms)",
+        "type": "timeseries",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+        "targets": [
+          { "expr": "histogram_quantile(0.99, rate(istio_request_duration_milliseconds_bucket[1m]))", "legendFormat": "p99-{{destination_service_name}}" }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "ms",
+            "custom": {
+              "thresholdsStyle": { "mode": "line" }
+            },
+            "thresholds": {
+              "steps": [
+                { "value": 200, "color": "red" }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 10,
+        "title": "5xx Error Rate",
+        "type": "timeseries",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+        "targets": [
+          { "expr": "sum(rate(istio_requests_total{response_code=~\"5..\"}[5m])) by (destination_service_name)", "legendFormat": "{{destination_service_name}}" }
+        ],
+        "fieldConfig": { "defaults": { "unit": "reqps" } }
+      },
+      {
+        "id": 11,
+        "title": "Infrastructure Cost Proxy (Total CPU Requests)",
+        "type": "timeseries",
+        "gridPos": { "h": 8, "w": 24, "x": 0, "y": 32 },
+        "targets": [
+          { "expr": "sum(kube_pod_resource_requests{resource=\"cpu\", namespace=\"production\"})", "legendFormat": "CPU requests (cores)" }
+        ],
+        "fieldConfig": { "defaults": { "unit": "short" } }
+      }
+    ]
+  }
+}

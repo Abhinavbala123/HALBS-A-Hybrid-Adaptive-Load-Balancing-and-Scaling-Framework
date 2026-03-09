@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: halbs-controller
+  namespace: halbs-system
+  labels:
+    app: halbs-controller
+spec:
+  replicas: 2                         # HA pair (leader election via Redis)
+  selector:
+    matchLabels:
+      app: halbs-controller
+  template:
+    metadata:
+      labels:
+        app: halbs-controller
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      serviceAccountName: halbs-controller
+      containers:
+        - name: controller
+          image: halbs/controller:latest
+          ports:
+            - containerPort: 8080
+              name: metrics
+            - containerPort: 8081
+              name: health
+          env:
+            - name: PROMETHEUS_URL
+              value: "http://prometheus.monitoring.svc:9090"
+            - name: KAFKA_BOOTSTRAP
+              value: "kafka.halbs-system.svc:9092"
+            - name: REDIS_URL
+              value: "redis://redis.halbs-system.svc:6379"
+            - name: MLFLOW_TRACKING_URI
+              value: "http://mlflow.halbs-system.svc:5000"
+            - name: REACTIVE_INTERVAL_SEC
+              value: "30"
+            - name: PROACTIVE_INTERVAL_SEC
+              value: "300"
+            - name: LOG_LEVEL
+              value: "INFO"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"
+              nvidia.com/gpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            periodSeconds: 30
+      tolerations:
+        - key: "nvidia.com/gpu"
+          operator: "Exists"
+          effect: "NoSchedule"

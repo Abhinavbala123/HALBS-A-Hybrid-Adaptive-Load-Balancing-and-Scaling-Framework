@@ -1,0 +1,78 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: halbs-alerts
+  namespace: halbs-system
+spec:
+  groups:
+    - name: halbs.rules
+      interval: 30s
+      rules:
+        # ── Controller health ──────────────────────────────────
+        - alert: HALBSControllerDown
+          expr: up{job="halbs-controller"} == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "HALBS controller is down"
+
+        - alert: HALBSReactiveLoopSlow
+          expr: halbs_loop_duration_seconds{loop="reactive"} > 10
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Reactive loop taking > 10s (target: < 5s)"
+
+        - alert: HALBSProactiveLoopSlow
+          expr: halbs_loop_duration_seconds{loop="proactive"} > 60
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Proactive loop taking > 60s"
+
+        # ── Model quality ──────────────────────────────────────
+        - alert: HALBSAnomalyModelStale
+          expr: time() - halbs_model_last_inference_ts{model="stgnn"} > 120
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "ST-GNN model hasn't run inference in 2+ minutes"
+
+        - alert: HALBSHighAnomalyRate
+          expr: avg(halbs_anomaly_score) > 0.6
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Cluster-wide average anomaly score > 0.6 for 5 min"
+
+        - alert: HALBSForecastDrift
+          expr: |
+            abs(halbs_forecast_rps{quantile="p50"} - rate(istio_requests_total[5m]))
+            / (rate(istio_requests_total[5m]) + 1) > 0.30
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Forecast drift > 30% for 15 minutes — retrain may be needed"
+
+        # ── Safety ─────────────────────────────────────────────
+        - alert: HALBSBlackholeRisk
+          expr: halbs_weight_percent < 3
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "A service is receiving < 3% traffic — possible blackhole"
+
+        - alert: HALBSScaleFlapping
+          expr: changes(halbs_desired_replicas[10m]) > 4
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Service is being scaled >4 times in 10 min — flapping"

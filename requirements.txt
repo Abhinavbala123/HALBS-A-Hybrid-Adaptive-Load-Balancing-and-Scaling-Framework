@@ -1,0 +1,10 @@
+torch>=2.2
+torch-geometric>=2.5
+stable-baselines3>=2.2
+gymnasium>=0.29
+prometheus-api-client>=0.5
+kafka-python>=2.0
+redis>=5.0
+kubernetes>=28.0
+mlflow>=2.11
+numpy>=1.26
