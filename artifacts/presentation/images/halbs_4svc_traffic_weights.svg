@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<rect x="0" y="0" width="980" height="520" fill="#F9FAFB"/>
+<text x="40" y="52" font-size="30" font-weight="700" fill="#111827">HALBS Traffic Weights After Spike (4 Services)</text>
+<text x="40" y="88" font-size="18" fill="#374151">Reactive anomalies: 2</text>
+<rect x="70" y="140" width="860" height="300" fill="#FFFFFF" stroke="#D1D5DB"/>
+<rect x="94.0" y="307.7" width="167.0" height="132.3" fill="#3B82F6" rx="6"/>
+<text x="177.5" y="299.7" font-size="16" text-anchor="middle" fill="#111827">49%</text>
+<text x="177.5" y="466" font-size="15" text-anchor="middle" fill="#111827">svc-a</text>
+<rect x="309.0" y="407.6" width="167.0" height="32.4" fill="#22C55E" rx="6"/>
+<text x="392.5" y="399.6" font-size="16" text-anchor="middle" fill="#111827">12%</text>
+<text x="392.5" y="466" font-size="15" text-anchor="middle" fill="#111827">svc-b</text>
+<rect x="524.0" y="353.6" width="167.0" height="86.4" fill="#F59E0B" rx="6"/>
+<text x="607.5" y="345.6" font-size="16" text-anchor="middle" fill="#111827">32%</text>
+<text x="607.5" y="466" font-size="15" text-anchor="middle" fill="#111827">svc-c</text>
+<rect x="739.0" y="421.1" width="167.0" height="18.9" fill="#EF4444" rx="6"/>
+<text x="822.5" y="413.1" font-size="16" text-anchor="middle" fill="#111827">7%</text>
+<text x="822.5" y="466" font-size="15" text-anchor="middle" fill="#111827">svc-d</text>
+</svg>

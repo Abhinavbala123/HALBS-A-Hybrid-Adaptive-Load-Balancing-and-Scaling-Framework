@@ -53,7 +53,7 @@
         "type": "stat",
         "gridPos": { "h": 8, "w": 6, "x": 18, "y": 0 },
         "targets": [
-          { "expr": "up{job=\"halbs-controller\"}", "legendFormat": "{{pod}}" }
+          { "expr": "max(up{job=~\"halbs_sim|prometheus|halbs|redis\"})", "legendFormat": "stack" }
         ],
         "fieldConfig": {
           "defaults": {
@@ -79,7 +79,8 @@
         "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
         "targets": [
           { "expr": "halbs_forecast_rps{quantile=\"p50\"}", "legendFormat": "forecast-p50-{{service}}" },
-          { "expr": "rate(istio_requests_total{reporter=\"destination\"}[1m])", "legendFormat": "actual-{{destination_service_name}}" }
+          { "expr": "halbs_forecast_rps{quantile=\"p90\"}", "legendFormat": "forecast-p90-{{service}}" },
+          { "expr": "halbs_actual_rps", "legendFormat": "actual-{{service}}" }
         ]
       },
       {
@@ -99,7 +100,7 @@
         "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
         "targets": [
           { "expr": "halbs_desired_replicas", "legendFormat": "desired-{{service}}" },
-          { "expr": "kube_deployment_status_replicas", "legendFormat": "actual-{{deployment}}" }
+          { "expr": "halbs_actual_replicas", "legendFormat": "actual-{{service}}" }
         ]
       },
       {
@@ -108,7 +109,7 @@
         "type": "timeseries",
         "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
         "targets": [
-          { "expr": "histogram_quantile(0.99, rate(istio_request_duration_milliseconds_bucket[1m]))", "legendFormat": "p99-{{destination_service_name}}" }
+          { "expr": "halbs_p99_latency_ms", "legendFormat": "p99-{{service}}" }
         ],
         "fieldConfig": {
           "defaults": {
@@ -130,9 +131,9 @@
         "type": "timeseries",
         "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
         "targets": [
-          { "expr": "sum(rate(istio_requests_total{response_code=~\"5..\"}[5m])) by (destination_service_name)", "legendFormat": "{{destination_service_name}}" }
+          { "expr": "halbs_error_rate", "legendFormat": "{{service}}" }
         ],
-        "fieldConfig": { "defaults": { "unit": "reqps" } }
+        "fieldConfig": { "defaults": { "unit": "percentunit" } }
       },
       {
         "id": 11,
@@ -140,7 +141,7 @@
         "type": "timeseries",
         "gridPos": { "h": 8, "w": 24, "x": 0, "y": 32 },
         "targets": [
-          { "expr": "sum(kube_pod_resource_requests{resource=\"cpu\", namespace=\"production\"})", "legendFormat": "CPU requests (cores)" }
+          { "expr": "sum(halbs_cpu_request_cores)", "legendFormat": "CPU requests (cores)" }
         ],
         "fieldConfig": { "defaults": { "unit": "short" } }
       }

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<rect x="0" y="0" width="980" height="520" fill="#FFFFFF"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#111827">Normal K8s Cluster (No HALBS) — Replica Adaptation</text>
+<text x="40" y="88" font-size="18" fill="#374151">Before (light) vs After (dark)</text>
+<rect x="70" y="140" width="860" height="300" fill="#F9FAFB" stroke="#D1D5DB"/>
+<rect x="90.0" y="253.3" width="93.5" height="186.7" fill="#93C5FD" rx="4"/>
+<rect x="189.5" y="160.0" width="93.5" height="280.0" fill="#2563EB" rx="4"/>
+<text x="136.8" y="247.3" font-size="12" text-anchor="middle" fill="#111827">2</text>
+<text x="236.2" y="154.0" font-size="12" text-anchor="middle" fill="#111827">3</text>
+<text x="187.5" y="464" font-size="14" text-anchor="middle" fill="#111827">svc-a</text>
+<rect x="305.0" y="253.3" width="93.5" height="186.7" fill="#93C5FD" rx="4"/>
+<rect x="404.5" y="160.0" width="93.5" height="280.0" fill="#2563EB" rx="4"/>
+<text x="351.8" y="247.3" font-size="12" text-anchor="middle" fill="#111827">2</text>
+<text x="451.2" y="154.0" font-size="12" text-anchor="middle" fill="#111827">3</text>
+<text x="402.5" y="464" font-size="14" text-anchor="middle" fill="#111827">svc-b</text>
+<rect x="520.0" y="253.3" width="93.5" height="186.7" fill="#93C5FD" rx="4"/>
+<rect x="619.5" y="160.0" width="93.5" height="280.0" fill="#2563EB" rx="4"/>
+<text x="566.8" y="247.3" font-size="12" text-anchor="middle" fill="#111827">2</text>
+<text x="666.2" y="154.0" font-size="12" text-anchor="middle" fill="#111827">3</text>
+<text x="617.5" y="464" font-size="14" text-anchor="middle" fill="#111827">svc-c</text>
+<rect x="735.0" y="253.3" width="93.5" height="186.7" fill="#93C5FD" rx="4"/>
+<rect x="834.5" y="160.0" width="93.5" height="280.0" fill="#2563EB" rx="4"/>
+<text x="781.8" y="247.3" font-size="12" text-anchor="middle" fill="#111827">2</text>
+<text x="881.2" y="154.0" font-size="12" text-anchor="middle" fill="#111827">3</text>
+<text x="832.5" y="464" font-size="14" text-anchor="middle" fill="#111827">svc-d</text>
+</svg>

@@ -1,0 +1,70 @@
+{
+  "services": [
+    "svc-a",
+    "svc-b",
+    "svc-c",
+    "svc-d"
+  ],
+  "reactive": {
+    "anomalies": 2,
+    "actions": [
+      {
+        "vs": "frontend",
+        "weights": {
+          "svc-a": 49,
+          "svc-b": 12,
+          "svc-c": 32,
+          "svc-d": 7
+        }
+      }
+    ],
+    "elapsed_s": 0.031
+  },
+  "proactive": {
+    "forecasts": [
+      {
+        "svc": "svc-a",
+        "p50": 1800.0,
+        "p90": 3150.0
+      },
+      {
+        "svc": "svc-b",
+        "p50": 1176.0,
+        "p90": 2058.0
+      },
+      {
+        "svc": "svc-c",
+        "p50": 1584.0,
+        "p90": 2772.0
+      },
+      {
+        "svc": "svc-d",
+        "p50": 888.0,
+        "p90": 1554.0
+      }
+    ],
+    "scale_actions": [
+      {
+        "svc": "svc-a",
+        "from": 2,
+        "to": 8
+      },
+      {
+        "svc": "svc-b",
+        "from": 2,
+        "to": 6
+      },
+      {
+        "svc": "svc-c",
+        "from": 2,
+        "to": 7
+      },
+      {
+        "svc": "svc-d",
+        "from": 2,
+        "to": 5
+      }
+    ],
+    "elapsed_s": 0.016
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<rect x="0" y="0" width="980" height="520" fill="#F9FAFB"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#111827">Other Algorithm (Rule-Based LB) — Traffic Weights</text>
+<text x="40" y="88" font-size="18" fill="#374151">Detected anomalies: 2</text>
+<rect x="70" y="140" width="860" height="300" fill="#FFFFFF" stroke="#D1D5DB"/>
+<rect x="94.0" y="345.5" width="167.0" height="94.5" fill="#3B82F6" rx="6"/>
+<text x="177.5" y="337.5" font-size="16" text-anchor="middle" fill="#111827">35%</text>
+<text x="177.5" y="466" font-size="15" text-anchor="middle" fill="#111827">svc-a</text>
+<rect x="309.0" y="386.0" width="167.0" height="54.0" fill="#22C55E" rx="6"/>
+<text x="392.5" y="378.0" font-size="16" text-anchor="middle" fill="#111827">20%</text>
+<text x="392.5" y="466" font-size="15" text-anchor="middle" fill="#111827">svc-b</text>
+<rect x="524.0" y="359.0" width="167.0" height="81.0" fill="#F59E0B" rx="6"/>
+<text x="607.5" y="351.0" font-size="16" text-anchor="middle" fill="#111827">30%</text>
+<text x="607.5" y="466" font-size="15" text-anchor="middle" fill="#111827">svc-c</text>
+<rect x="739.0" y="399.5" width="167.0" height="40.5" fill="#EF4444" rx="6"/>
+<text x="822.5" y="391.5" font-size="16" text-anchor="middle" fill="#111827">15%</text>
+<text x="822.5" y="466" font-size="15" text-anchor="middle" fill="#111827">svc-d</text>
+</svg>

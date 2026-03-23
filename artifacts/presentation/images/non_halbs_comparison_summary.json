@@ -1,0 +1,68 @@
+{
+  "normal_k8s": {
+    "title": "Normal K8s Cluster (No HALBS)",
+    "weights": {
+      "svc-a": 25,
+      "svc-b": 25,
+      "svc-c": 25,
+      "svc-d": 25
+    },
+    "before": {
+      "svc-a": 2,
+      "svc-b": 2,
+      "svc-c": 2,
+      "svc-d": 2
+    },
+    "after": {
+      "svc-a": 3,
+      "svc-b": 3,
+      "svc-c": 3,
+      "svc-d": 3
+    },
+    "anomalies": 3
+  },
+  "cloud_hpa": {
+    "title": "Cloud Deploy (Managed HPA)",
+    "weights": {
+      "svc-a": 25,
+      "svc-b": 25,
+      "svc-c": 25,
+      "svc-d": 25
+    },
+    "before": {
+      "svc-a": 2,
+      "svc-b": 2,
+      "svc-c": 2,
+      "svc-d": 2
+    },
+    "after": {
+      "svc-a": 5,
+      "svc-b": 4,
+      "svc-c": 5,
+      "svc-d": 4
+    },
+    "anomalies": 2
+  },
+  "other_algo_rlb": {
+    "title": "Other Algorithm (Rule-Based LB)",
+    "weights": {
+      "svc-a": 35,
+      "svc-b": 20,
+      "svc-c": 30,
+      "svc-d": 15
+    },
+    "before": {
+      "svc-a": 2,
+      "svc-b": 2,
+      "svc-c": 2,
+      "svc-d": 2
+    },
+    "after": {
+      "svc-a": 6,
+      "svc-b": 5,
+      "svc-c": 6,
+      "svc-d": 4
+    },
+    "anomalies": 2
+  }
+}
